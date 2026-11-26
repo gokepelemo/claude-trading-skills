@@ -40,6 +40,15 @@ Example user requests:
 - "Find mean-reversion pairs"
 - "What are good market-neutral trades right now?"
 
+## Prerequisites
+
+- **FMP API key** (free tier sufficient for basic screening):
+  ```bash
+  export FMP_API_KEY=your_key_here
+  ```
+  Alternatively pass `--api-key YOUR_KEY` to either script.
+- **Python dependencies**: `pip install pandas numpy scipy statsmodels requests`
+
 ## Analysis Workflow
 
 ### Step 1: Define Pair Universe
@@ -390,6 +399,12 @@ Example: `pair_trade_analysis_Technology_2025-11-08.md`
 - Enter/exit both legs simultaneously (avoid leg risk)
 - Use limit orders to control slippage
 - Pre-locate shorts before entry
+
+## Output
+
+- `scripts/find_pairs.py` writes a JSON list of ranked pairs (correlation, beta, cointegration p-value, half-life, z-score, signal) to `--output`, or stdout by default. When saving results, use `reports/` (e.g. `--output reports/pair_trade_screener_<date>.json`).
+- `scripts/analyze_spread.py` prints a text report (spread statistics, z-score, entry/exit recommendation, position sizing, ASCII z-score chart) to stdout.
+- Final analyses should be saved as markdown to `reports/pair_trade_screener_<analysis-type>_<date>.md` with date/time stamps and specific z-score trigger levels.
 
 ## Available Scripts
 
